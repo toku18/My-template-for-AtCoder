@@ -51,6 +51,7 @@ const int MOD = 1000000007;
 const int mod = 998244353;
 template<class T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; } return 0; }
 template<class T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
+template<class T> inline ll connect(vector<T> &a, vector<T> b) {a.insert(a.end(), all(b)); return a.size();};
 //- - - - - - - - - - - - - - - - - - - - - - - - - - -
 //計算途中の値の範囲がintをこえうるなら、計算をなす数値の最低でも一つはllじゃないといけない->もう全部llにしよう
 //例見る前の直感を大切に
