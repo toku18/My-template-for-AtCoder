@@ -45,8 +45,8 @@ using namespace atcoder;
 #define pb push_back
 const vector<pair<int, int>> move4 = { {0, 1}, {0, -1}, {1, 0}, {-1, 0} };
 const vector<pair<int, int>> move8 = { {0, 1}, {0, -1}, {1, 0}, {-1, 0} , {-1, -1}, {-1, 1}, {1, -1}, {1, 1} };
-const int inf = (int)2e9 + 10;
-const ll INF = (ll)2e18 + 10;
+const int inf = (int)1e9 + 10;
+const ll INF = (ll)1e18 + 10;
 const int MOD = 1000000007;
 const int mod = 998244353;
 template<class T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; } return 0; }
