@@ -53,7 +53,7 @@ template<class T> inline bool chmax(T& a, T b) { if (a < b) { a = b; return 1; }
 template<class T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
 template<class T> inline ll connect(vector<T> &a, vector<T> b) {a.insert(a.end(), all(b)); return a.size();};
 //ctrl+f で検索
-//約数全列挙(√N)
+//約数全列挙(√N + enumdiv_cnt log enumdiv_cnt)
 vl enumdiv(ll enumdiv_n) {
 	vl enumdiv_s;
 	ll enumdiv_memo = sqrt(enumdiv_n);
@@ -68,6 +68,20 @@ vl enumdiv(ll enumdiv_n) {
 	sort(all(enumdiv_s));
 	return enumdiv_s;
 }
+//約数の個数(√N)
+int enumdiv_cnt(ll enumdiv_cnt_n) {
+	ll enumdiv_cnt_res = 0;
+	ll enumdiv_memo = sqrt(enumdiv_cnt_n);
+	for(int i = 1; i <= enumdiv_memo; i++) {
+		if(enumdiv_cnt_n % i == 0) {
+			enumdiv_cnt_res++;
+			if(i * i != enumdiv_cnt_n) {
+				enumdiv_cnt_res++;
+			}
+		}
+	}
+	return enumdiv_cnt_res;
+}
 //素数判定(√N)
 bool is_prime(ll is_prime_n) {
 	if(is_prime_n == 1) return false;
@@ -79,7 +93,7 @@ bool is_prime(ll is_prime_n) {
 	}
 	return true;
 }
-//エラストテネスの篩(NloglogN)
+//エラストテネスの篩(NloglogN)(1index-ed)
 vb sieve(int sieve_n) {
 	vb sieve_s(sieve_n + 1, true);
 	sieve_s[0] = false;
@@ -128,6 +142,9 @@ ll ll_pow(ll ll_pow_a, ll ll_pow_b) {
 	});
 */
 //偏角ソート(NlogN)
+//円だとやりずらいから、connect(vec, vec);とかして、円環を切り開いて二倍の長さにしよう
+//2点a(ax, ay), b(bx, by)についてax * by - ay * bx(外積)が負ならaが上側、正ならbが上側に来る。等しいなら、原点とaとbが同一直線上に存在する
+//原点については、個別に処理しないとバグる
 void polar_sort(vector<pl> &polar_sort_vec) {
 	sort(all(polar_sort_vec), [](const pl &polar_sort_a, const pl &polar_sort_b) {
 		bool polar_sort_flag = (polar_sort_a.first >= 0 && polar_sort_a.second > 0) || (polar_sort_a.first < 0 && polar_sort_a.second >= 0);
@@ -142,3 +159,9 @@ void polar_sort(vector<pl> &polar_sort_vec) {
 		}
 	});
 }
+//尺取り法について(もともと条件を満たす場合)
+//①左端が終端を越したらやめる
+//②条件を満たすand終端に未到着なら、right++
+//③それ以外は全てにおいてleft++
+//条件を満たすときにcntを毎回更新する
+//あくまで自分で毎回考えること！
